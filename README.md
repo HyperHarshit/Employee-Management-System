@@ -237,8 +237,3 @@ emp_id: E01
 - Modular and scalable design
 
 ---
-
-## 📌 Author
-
-Employee Management System (EMS)  
-Built using Node.js & Express
