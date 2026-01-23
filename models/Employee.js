@@ -1,11 +1,7 @@
 const { Sequelize, BOOLEAN, DataTypes } = require("sequelize");
 
 const {createSequalisedInstance} = require("../database");
-const {department} = require("./department");
-
-// const sequelizeInstances = {};  
-// const departments = sequelizeInstances.de
-
+const {department} = require("./Department");
 
 const employees = createSequalisedInstance.defineModel(
     "Employees",
@@ -46,9 +42,6 @@ const employees = createSequalisedInstance.defineModel(
     updatedAt: "updated_at",
   },
 );
-// await department.sync()
-// await createSequalisedInstance.sync().then(() => console.log("DB created")).catch(console.error);
-
 
 department.hasMany(employees, {
   foreignKey: "dept_id",
@@ -57,18 +50,5 @@ department.hasMany(employees, {
 employees.belongsTo(department, {
   foreignKey: "dept_id",
 });
-
-// (async () => {
-//   try {
-//     await createSequalisedInstance.authenticate();
-//     await createSequalisedInstance.sync();
-//     console.log("DB synced");
-    
-//   } catch (err) {
-//     console.error(err);
-//   }
-// })();
-
-
 
 module.exports = {employees}

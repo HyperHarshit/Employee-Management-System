@@ -2,9 +2,6 @@ const { Sequelize, BOOLEAN, DataTypes } = require("sequelize");
 
 const { createSequalisedInstance } = require("../database");
 
-// const sequelizeInstances = {};
-// const departments = sequelizeInstances.de
-
 const department = createSequalisedInstance.defineModel(
   "Department",
   {
@@ -33,18 +30,5 @@ const department = createSequalisedInstance.defineModel(
     updatedAt: "updated_at",
   },
 );
-// await department.sync()
-// await createSequalisedInstance.sync().then(() => console.log("DB created")).catch(console.error);
-
-// (async () => {
-//   try {
-//     await createSequalisedInstance.authenticate();
-//     await createSequalisedInstance.sync();
-//     console.log("DB synced");
-
-//   } catch (err) {
-//     console.error(err);
-//   }
-// })();
 
 module.exports = { department };

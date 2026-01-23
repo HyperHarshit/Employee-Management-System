@@ -2,20 +2,14 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const saltRounds = 10;
 
-const { department } = require("../models/department");
-const { projects } = require("../models/projects");
-const { employees } = require("../models/employees");
+const { department } = require("../models/Department");
+const { projects } = require("../models/Project");
+const { employees } = require("../models/Employee");
 const { jwtSecretKey } = require("./constants");
 const { where } = require("sequelize");
 
-// const validateHeader = (header) => {
-//     const headerSplit = header.split(" ");
-//     jwt.verify(token,jwtSecretKey)
-// }
-
 const validateCredenials = async (credetials) => {
   const { userId, password } = credetials;
-  // console.log(userId , password);
 
   const res = {
     success: true,
@@ -38,9 +32,7 @@ const validateCredenials = async (credetials) => {
     return res;
   }
   const usernameStoredPasswordhash = userRecord.dataValues.password;
-  //   console.log(usernameStoredPasswordhash, password);
   const result = await bcrypt.compare(password, usernameStoredPasswordhash);
-  // console.log(result,res);
   if (result) {
     return res;
   }
@@ -51,13 +43,11 @@ const validateCredenials = async (credetials) => {
 };
 const validateHeader = (req, res, next) => {
   const authHeader = req.headers["authorization"];
-  // console.log(authHeader);
 
   const token = authHeader && authHeader.split(" ")[1];
 
   jwt.verify(token, jwtSecretKey, (err, decoded) => {
     if (err) {
-      // console.log(err.name);
       if (err.name === "TokenExpiredError")
         sendError(res, "Token Expired", 401);
       else if (err.name === "JsonWebTokenError")
@@ -135,14 +125,12 @@ const fetch_Department = async (filters) => {
     res.data = dept;
     return res;
   }
-  // console.log(dept);
   res.success = false;
   res.error.code = 404;
   res.error.message = "Department not found";
   return res;
 };
 
-// fetch_Department();
 
 const update_Department = async (filter, values) => {
   const { dept_id } = filter;
@@ -157,7 +145,6 @@ const update_Department = async (filter, values) => {
     },
   };
 
-  // console.log(dept_id,dept_name);
 
   await department
     .update(
@@ -181,7 +168,6 @@ const update_Department = async (filter, values) => {
   return res;
 };
 
-// update_Department()
 
 const disable_Department = async (filter) => {
   const { dept_id } = filter;
@@ -217,7 +203,6 @@ const disable_Department = async (filter) => {
   return res;
 };
 
-// disable_Department()
 
 // ========================
 // Project

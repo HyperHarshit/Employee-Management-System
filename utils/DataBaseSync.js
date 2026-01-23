@@ -1,7 +1,7 @@
-const { createSequalisedInstance } = require("./database");
-require("./models/department");
-require("./models/employees");
-require("./models/projects");
+const { createSequalisedInstance } = require("../database");
+require("../models/Department");
+require("../models/Employee");
+require("../models/Project");
 
 (async () => {
   try {
