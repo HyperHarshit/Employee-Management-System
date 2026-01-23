@@ -1,5 +1,7 @@
 const express = require("express");
 const app = express();
+
+require("./utils/DataBaseSync")
 require("./utils/cronScheduler");
 
 const EMS = require("./controllers/EMS")
