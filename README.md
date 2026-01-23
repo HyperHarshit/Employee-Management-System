@@ -22,7 +22,7 @@ A Node.js + Express based **Employee Management System** that provides REST APIs
 ├── EMS.js                  # EMS Router (all routes)
 ├── utils
 │   ├── functions.js        # Core business logic
-    ├─ cronScheduler.js        # Cron jobs
+│   ├─ cronScheduler.js        # Cron jobs
 │   └── constants.js        # PORT, JWT secret, etc.
 ```
 
